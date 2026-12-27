@@ -314,6 +314,16 @@ body>header nav{gap:4px}body>header nav a{border-radius:22px}
 .how{gap:0}.how .step,.how .step:nth-child(3){border-top:1px solid var(--line);padding:18px 0}.business-item{padding:20px}.how h3,.business-item h3{font-size:18px}
 .mini-deck-card{padding:26px 22px}
 }
+/* Kvačice članova na zajedničkim zadacima */
+.weekly-checks{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;border:0;min-width:0}
+.weekly-checks legend{padding:0;margin-bottom:8px;font-size:14px;color:var(--muted)}
+.weekly-checks label{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 12px;border:1px solid #c4ced6;border-radius:22px;font-size:15px;font-weight:550;cursor:pointer}
+.weekly-checks input{width:20px;height:20px;margin:0;accent-color:#1d7a46;cursor:inherit}
+.weekly-checks label:has(:checked){background:#dff3e6;border-color:#1d7a46;color:#14532d}
+.weekly-checks label:has(:focus-visible){outline:3px solid var(--orange);outline-offset:2px}
+.weekly-checks label:has(:disabled){cursor:progress}
+@media(max-width:640px){.weekly-checks{display:grid;grid-template-columns:1fr 1fr}.weekly-checks legend{grid-column:1/-1}}
+@media print{.weekly-checks label{min-height:0}}
 </style>
 </head>
 <body>
@@ -333,8 +343,8 @@ body>header nav{gap:4px}body>header nav a{border-radius:22px}
 <li class="weekly-task" data-id="isprobati-verziju-za-samsung" data-due="2027-01-07"><div class="weekly-text"><h3>Isprobati verziju za Samsung</h3><span>Probna verzija je složena. Čeka test na Tizen televizoru nakon 1. siječnja.</span></div><span class="weekly-owner" data-i="M">Matija</span><select class="weekly-state wait" aria-label="Status: Isprobati verziju za Samsung"><option>Nije početo</option><option>U tijeku</option><option>Spremno</option><option selected>On hold</option></select></li>
 <li class="weekly-task" data-id="dodati-ukljucivanje-i-iskljucivanje-oglasa" data-due="2027-01-07"><div class="weekly-text"><h3>Dodati uključivanje i isključivanje oglasa</h3><span>Dio na backendu već postoji, treba napraviti kontrolu za domaćina.</span></div><span class="weekly-owner" data-i="M">Matija</span><select class="weekly-state todo" aria-label="Status: Dodati uključivanje i isključivanje oglasa"><option selected>Nije početo</option><option>U tijeku</option><option>Spremno</option><option>On hold</option></select></li>
 <li class="weekly-task" data-id="azurirati-dashboard" data-due="2027-01-07"><div class="weekly-text"><h3>Ažurirati dashboard</h3><span>Složiti ga preglednije i unijeti točne statuse.</span></div><span class="weekly-owner" data-i="D">Domagoj</span><select class="weekly-state doing" aria-label="Status: Ažurirati dashboard"><option>Nije početo</option><option selected>U tijeku</option><option>Spremno</option><option>On hold</option></select></li>
-<li class="weekly-task" data-id="jos-jednom-proci-pitch" data-due="2027-01-07"><div class="weekly-text"><h3>Još jednom proći pitch</h3><span>Uskladiti se oko poruka jer se prema njima gradi i proizvod.</span></div><span class="weekly-owner" data-i="S">Svi</span><select class="weekly-state todo" aria-label="Status: Još jednom proći pitch"><option selected>Nije početo</option><option>U tijeku</option><option>Spremno</option><option>On hold</option></select></li>
-<li class="weekly-task" data-id="raspitati-se-za-strucnjaka-za-medijsko-pravo" data-due="2027-01-07"><div class="weekly-text"><h3>Raspitati se za stručnjaka za medijsko pravo</h3><span>Javiti ekipi ako netko ima dobar kontakt.</span></div><span class="weekly-owner" data-i="S">Svi</span><select class="weekly-state todo" aria-label="Status: Raspitati se za stručnjaka za medijsko pravo"><option selected>Nije početo</option><option>U tijeku</option><option>Spremno</option><option>On hold</option></select></li>
+<li class="weekly-task" data-id="jos-jednom-proci-pitch" data-due="2027-01-07"><div class="weekly-text"><h3>Još jednom proći pitch</h3><span>Uskladiti se oko poruka jer se prema njima gradi i proizvod.</span></div><span class="weekly-owner" data-i="S">Svi</span><select class="weekly-state todo" aria-label="Status: Još jednom proći pitch"><option selected>Nije početo</option><option>U tijeku</option><option>Spremno</option><option>On hold</option></select><fieldset class="weekly-checks"><legend>Tko je napravio svoj dio</legend><label><input type="checkbox" autocomplete="off" data-id="jos-jednom-proci-pitch--antonio">Antonio</label><label><input type="checkbox" autocomplete="off" data-id="jos-jednom-proci-pitch--domagoj">Domagoj</label><label><input type="checkbox" autocomplete="off" data-id="jos-jednom-proci-pitch--matija">Matija</label><label><input type="checkbox" autocomplete="off" data-id="jos-jednom-proci-pitch--tomislav">Tomislav</label></fieldset></li>
+<li class="weekly-task" data-id="raspitati-se-za-strucnjaka-za-medijsko-pravo" data-due="2027-01-07"><div class="weekly-text"><h3>Raspitati se za stručnjaka za medijsko pravo</h3><span>Javiti ekipi ako netko ima dobar kontakt.</span></div><span class="weekly-owner" data-i="S">Svi</span><select class="weekly-state todo" aria-label="Status: Raspitati se za stručnjaka za medijsko pravo"><option selected>Nije početo</option><option>U tijeku</option><option>Spremno</option><option>On hold</option></select><fieldset class="weekly-checks"><legend>Tko je napravio svoj dio</legend><label><input type="checkbox" autocomplete="off" data-id="raspitati-se-za-strucnjaka-za-medijsko-pravo--antonio">Antonio</label><label><input type="checkbox" autocomplete="off" data-id="raspitati-se-za-strucnjaka-za-medijsko-pravo--domagoj">Domagoj</label><label><input type="checkbox" autocomplete="off" data-id="raspitati-se-za-strucnjaka-za-medijsko-pravo--matija">Matija</label><label><input type="checkbox" autocomplete="off" data-id="raspitati-se-za-strucnjaka-za-medijsko-pravo--tomislav">Tomislav</label></fieldset></li>
 <li class="weekly-task" data-id="kontaktirati-ured-za-medijsko-pravo" data-due="2027-01-07"><div class="weekly-text"><h3>Kontaktirati ured za medijsko pravo</h3><span>Ured je pronađen na sastanku, ali kontakt još nitko nije preuzeo.</span></div><span class="weekly-owner" data-i="?">Nije dodijeljeno</span><select class="weekly-state todo" aria-label="Status: Kontaktirati ured za medijsko pravo"><option selected>Nije početo</option><option>U tijeku</option><option>Spremno</option><option>On hold</option></select></li>
 </ol>
 </div></section>
@@ -494,36 +504,55 @@ const KLJUC='adlo';
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 const info=text=>{byId('status-info').textContent=text};
 const tasks=rows.map(row=>{const select=row.querySelector('select.weekly-state');return {id:row.dataset.id,select,base:select.value,shown:select.value,busy:false}});
+// Kvačica člana sprema se kao zaseban red u tablici: Spremno = stavljena, Nije početo = nije.
+const checks=tasks.flatMap(task=>[...task.select.closest('.weekly-task').querySelectorAll('.weekly-checks input')].map(input=>({task,input,id:input.dataset.id,busy:false})));
 function setStatus(task,value){task.select.value=task.shown=value;task.select.className='weekly-state '+classes[value];}
 // Spremljeni status vrijedi dok se u stranici ne objavi novi polazni status.
-function apply(statusi){for(const task of tasks){if(task.busy)continue;const s=statusi[task.id];setStatus(task,s&&s.polazni===task.base&&classes[s.status]?s.status:task.base);}update();}
+function apply(statusi){
+for(const task of tasks){if(task.busy)continue;const s=statusi[task.id];setStatus(task,s&&s.polazni===task.base&&classes[s.status]?s.status:task.base);}
+for(const check of checks)if(!check.busy)check.input.checked=statusi[check.id]?.status==='Spremno';
+update();
+}
+let changes=0,queue=Promise.resolve();
+async function send(id,status,polazni){
+if(!API){let local={};try{local=JSON.parse(store.get(KEY))||{}}catch{}
+local[id]={status,polazni};store.set(KEY,JSON.stringify(local));return local;}
+try{
+// text/plain izbjegava CORS provjeru koju Google skripta ne podržava.
+const data=await(await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({pin:KLJUC,id,status,polazni})})).json();
+return data.ok?data.statusi:null;
+}catch{return null}
+}
+// Promjene idu jedna po jedna, da stariji odgovor ne pregazi noviju promjenu.
+function post(...args){changes++;const result=queue.then(()=>send(...args));queue=result;return result;}
 async function load(){
-try{const data=await(await fetch(API,{cache:'no-store'})).json();if(!data.ok)throw 0;apply(data.statusi);info('');}
+const before=changes;
+try{const data=await(await fetch(API,{cache:'no-store'})).json();if(!data.ok)throw 0;if(before===changes){apply(data.statusi);info('');}}
 catch{info('Zajednički statusi se trenutno ne mogu učitati.');}
 }
+const failed='Promjena nije spremljena. Pokušaj ponovno malo kasnije.';
 async function save(task){
 const before=task.shown,value=task.select.value;
 setStatus(task,value);update();task.busy=true;task.select.disabled=true;info('Spremam…');
-let saved=null;
-try{
-// text/plain izbjegava CORS provjeru koju Google skripta ne podržava.
-const data=await(await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({pin:KLJUC,id:task.id,status:value,polazni:task.base})})).json();
-if(data.ok)saved=data.statusi;
-}catch{}
+const saved=await post(task.id,value,task.base);
 task.busy=false;task.select.disabled=false;
-if(saved){apply(saved);info('Spremljeno.');}else{setStatus(task,before);update();info('Promjena nije spremljena. Pokušaj ponovno malo kasnije.');}
+if(saved){apply(saved);info('Spremljeno.');}else{setStatus(task,before);update();info(failed);}
 }
-if(API){
+async function saveCheck(check){
+const {task,input}=check,on=input.checked;
+check.busy=true;input.disabled=true;info('Spremam…');
+const saved=await post(check.id,on?'Spremno':'Nije početo','Nije početo');
+check.busy=false;input.disabled=false;
+if(!saved){input.checked=!on;info(failed);return;}
+apply(saved);info('Spremljeno.');
+if(on&&!task.busy&&(task.shown==='Nije početo'||task.shown==='On hold')){task.select.value='U tijeku';await save(task);}
+}
 for(const task of tasks)task.select.onchange=()=>save(task);
+for(const check of checks)check.input.onchange=()=>saveCheck(check);
+if(API){
 load();setInterval(()=>{if(!document.hidden)load()},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
-}else{
-let local={};try{local=JSON.parse(store.get(KEY))||{}}catch{}
-for(const task of tasks){
-if(local[task.id]?.base===task.base&&classes[local[task.id].value])setStatus(task,local[task.id].value);
-task.select.onchange=()=>{local[task.id]={base:task.base,value:task.select.value};store.set(KEY,JSON.stringify(local));setStatus(task,task.select.value);update();};
-}
-}
+}else{let local={};try{local=JSON.parse(store.get(KEY))||{}}catch{}queueMicrotask(()=>apply(local));}
 function tally(){
 const names=Object.keys(classes),mine=rows.filter(row=>{const o=row.querySelector('.weekly-owner').textContent.trim();return !person.value||o===person.value||o==='Svi'});
 const n=names.map(name=>mine.filter(row=>row.querySelector('.weekly-state').value===name).length);
