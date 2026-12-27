@@ -375,13 +375,22 @@ pitchViewer.addEventListener('click',event=>{if(event.target===pitchViewer){cons
 </script><script>
 (()=>{
 const views=[...document.querySelectorAll('.view')],links=[...document.querySelectorAll('header nav a')];
-function show(){
-const target=document.getElementById(location.hash.slice(1)),view=target?.closest('.view')||views[0];
+function show(id){
+const target=document.getElementById(id),view=target?.closest('.view')||views[0];
 views.forEach(v=>v.hidden=v!==view);
 links.forEach(a=>a.hash==='#'+view.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 if(target&&target!==view)target.scrollIntoView();else scrollTo({top:0,behavior:'instant'});
 }
-addEventListener('hashchange',show);show();
+const fromUrl=()=>show(location.hash.slice(1));
+// Klik sam mijenja prikaz, pa meni radi i kad preglednik ne dopušta promjenu adrese (npr. u ugrađenom prikazu).
+document.addEventListener('click',e=>{
+const a=e.target.closest('a[href^="#"]');
+if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+const id=a.getAttribute('href').slice(1);
+e.preventDefault();show(id);
+try{if(location.hash!=='#'+id)history.pushState(null,'','#'+id)}catch{}
+});
+addEventListener('popstate',fromUrl);addEventListener('hashchange',fromUrl);fromUrl();
 const byId=id=>document.getElementById(id),person=byId('task-person'),status=byId('task-status'),rows=[...document.querySelectorAll('#trenutno .weekly-task')];
 const classes={'Nije početo':'todo','U tijeku':'doing','Spremno':'done','On hold':'wait'};
 // Adresa Google skripte za zajedničke statuse. Ako je prazna, promjene ostaju samo u pregledniku.
